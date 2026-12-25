@@ -4,7 +4,14 @@ import google.generativeai as genai
 from app.retriever import retrieve
 
 load_dotenv()
-genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
+api_key = os.getenv("GEMINI_API_KEY")
+if not api_key:
+    try:
+        import streamlit as st
+        api_key = st.secrets["GEMINI_API_KEY"]
+    except Exception:
+        pass
+genai.configure(api_key=api_key)
 model = genai.GenerativeModel("gemini-3.5-flash-lite")
 
 def ask(question):
