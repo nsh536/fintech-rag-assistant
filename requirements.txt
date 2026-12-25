@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+streamlit
+langchain
+langchain-community
+langchain-text-splitters
+chromadb
+sentence-transformers
+rank-bm25
+pypdf
+pandas
+python-dotenv
+google-generativeai
